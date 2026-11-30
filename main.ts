@@ -575,7 +575,7 @@ function solveCube(facelets, improveBudget) {
 // ---------------------------------------------------------------------------
 
 const MOVE_NAME = (m) => FACES[(m / 3) | 0] + ['', '2', "'"][m % 3];
-const IMPROVE_BUDGET_PER_CUBE = 1600000;
+const IMPROVE_BUDGET_PER_CUBE = 2000000;
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
