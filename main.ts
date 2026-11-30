@@ -520,8 +520,13 @@ function solveCube(facelets, improveBudget) {
   let best = null;
   for (let d = 22; d <= 24 && best === null; d++) {
     nodeCount = 0;
-    best = searchExact(base, d);
+    // Cap each attempt so one hard cube cannot eat the set's time budget;
+    // the last depth falls back to an uncapped search, which two-phase
+    // always finishes.
+    searchCap = d === 24 ? Number.MAX_SAFE_INTEGER : 4000000;
+    try { best = searchExact(base, d); } catch (e) { if (e !== CAP_OUT) throw e; best = null; }
   }
+  searchCap = Number.MAX_SAFE_INTEGER;
   if (best === null) throw new Error('phase A failed');
   // The six views of this cube, built once: 3 rotation axes x normal/inverse.
   const views6 = [];
@@ -570,7 +575,7 @@ function solveCube(facelets, improveBudget) {
 // ---------------------------------------------------------------------------
 
 const MOVE_NAME = (m) => FACES[(m / 3) | 0] + ['', '2', "'"][m % 3];
-const IMPROVE_BUDGET_PER_CUBE = 2000000;
+const IMPROVE_BUDGET_PER_CUBE = 1600000;
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
